@@ -1,0 +1,7 @@
+# AncientGates development
+
+- Use `./scripts/build.sh` for a clean Maven build and the automated test phase. Use `./scripts/build.sh --paper-smoke` to also package the separate server smoke plugin. The `--offline` flag uses cached Maven dependencies.
+- The build resolves installed Oracle JDKs with `/usr/libexec/java_home -F -v 25` and `-F -v 27` on macOS. Set `ANCIENTGATES_BUILD_JAVA_HOME` and `ANCIENTGATES_TEST_JAVA_HOME` to use explicit installed homes. The script validates the major versions and Oracle vendor before invoking Maven. Use the script directly to keep arbitrary Maven arguments and launcher environment options out of builds.
+- Maven and both Java source sets use Oracle JDK 25. The compiler targets Java 25 with `--release 25` (class-file major 69). Surefire forks Oracle JDK 27, and the real Paper smoke server also runs on Oracle JDK 27. The local workflow never provisions JDKs.
+- Before updating the pinned Paper build, review the live [PaperMC documentation index](https://docs.papermc.io/llms.txt), the relevant official pages, and the exact Paper API Javadocs and artifact. Verify the Paper download checksum and keep the smoke server isolated from production worlds, plugins, and settings.
+- Before publishing a plugin JAR, run the clean build and the [localhost Paper smoke suite](README.md) through startup, shutdown, and restart. Publish the exact production JAR tested on Paper. Keep compatibility notes and release documentation specific to AncientGates.

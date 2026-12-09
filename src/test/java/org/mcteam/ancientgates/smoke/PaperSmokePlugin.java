@@ -75,8 +75,9 @@ public final class PaperSmokePlugin extends JavaPlugin {
         for (int z = 1; z <= 4; z++) world.getChunkAt(0, z).load();
         runCase("plugin descriptor", () -> {
             check(Plugin.instance.isEnabled(), "AncientGates enabled");
-            check("26.2".equals(Plugin.instance.getDescription().getAPIVersion()), "Paper 26.2 minimum API");
-            check(Runtime.version().feature() == 25, "test runtime is Java 25");
+            check("26.4".equals(Plugin.instance.getPluginMeta().getAPIVersion()), "Paper 26.4 minimum API");
+            check(Runtime.version().feature() == 27, "test runtime is Java 27");
+            check("Oracle Corporation".equals(System.getProperty("java.vendor")), "test runtime is Oracle Java");
         });
         runCase("restart persistence", () -> {
             Gate persisted = Gate.get("smoke-persisted");

@@ -12,11 +12,8 @@ permissions:
 jobs:
   build:
 
-    name: Build against Paper ${{ matrix.paper }}
+    name: Build against the pinned Paper API
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        paper: ["26.2.build.129-stable", "26.3.build.134-beta"]
 
     steps:
     - uses: actions/checkout@v4
@@ -36,27 +33,8 @@ jobs:
         java-version: '25'
         check-latest: true
         cache: maven
-    - name: Verify Oracle compiler and test JDKs
-      env:
-        ONE_MB_BUILD_JAVA_HOME: ${{ steps.java25.outputs.path }}
-        ONE_MB_TEST_JAVA_HOME: ${{ steps.java27.outputs.path }}
-      run: |
-        verify_jdk() {
-          local home="$1" major="$2" settings
-          settings=$("$home/bin/java" -XshowSettings:properties -version 2>&1)
-          grep -Eq "^[[:space:]]*java.specification.version = $major$" <<< "$settings"
-          grep -Eq '^[[:space:]]*java.vendor = Oracle Corporation$' <<< "$settings"
-          "$home/bin/java" --version
-          "$home/bin/javac" --version
-        }
-        verify_jdk "$ONE_MB_BUILD_JAVA_HOME" 25
-        verify_jdk "$ONE_MB_TEST_JAVA_HOME" 27
     - name: Build with Maven
       env:
-        ONE_MB_TEST_JAVA_HOME: ${{ steps.java27.outputs.path }}
-      run: >-
-        mvn -V -B -ntp -Dpaper.version=${{ matrix.paper }}
-        -Dmaven.compiler.release=25
-        -Djvm="$ONE_MB_TEST_JAVA_HOME/bin/java"
-        -DforkCount=1 -DskipTests=false -Dmaven.test.skip=false
-        clean verify --file pom.xml
+        ANCIENTGATES_BUILD_JAVA_HOME: ${{ steps.java25.outputs.path }}
+        ANCIENTGATES_TEST_JAVA_HOME: ${{ steps.java27.outputs.path }}
+      run: ./scripts/build.sh

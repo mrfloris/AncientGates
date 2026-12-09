@@ -1,5 +1,9 @@
 # Paper 26.2 and 26.3 compatibility notes
 
+These notes describe the [26.2 and 26.3 test release](https://github.com/mrfloris/AncientGates/tree/26.2-26.3-vibecoded-test).
+Use that tagged source for the historical smoke commands below. The current
+checkout targets [Paper 26.4](paper-26.4.md).
+
 ## Target and changes
 
 - Java compilation uses `--release 25` (class-file major version 69).
