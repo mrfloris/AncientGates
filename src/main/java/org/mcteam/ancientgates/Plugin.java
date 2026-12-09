@@ -155,7 +155,7 @@ public class Plugin extends JavaPlugin {
 
 		// Upstream downloads target older servers and must not replace this compatibility build.
 		if (Conf.updateCheck || Conf.autoUpdate) {
-			log("Upstream updates are disabled in this Paper 26.3 compatibility build. Update manually.");
+			log("Upstream updates are disabled in this compatibility build. Update manually.");
 		}
 
 		// Register events

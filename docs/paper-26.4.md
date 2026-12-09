@@ -1,6 +1,6 @@
 # AncientGates on Paper 26.4
 
-AncientGates `2.7.2-paper26.4-alpha` provides early support for the experimental
+AncientGates `2.7.2-paper26.4-alpha.2` provides early support for the experimental
 Paper 26.4 channel. The production plugin declares `api-version: '26.4'`. The
 build pins `io.papermc.paper:paper-api:26.4.build.53-alpha` and verifies the
 same Paper server build. [Official Paper build 53 metadata](https://fill.papermc.io/v3/projects/paper/versions/26.4/builds/53)
@@ -17,13 +17,13 @@ same Paper server build. [Official Paper build 53 metadata](https://fill.papermc
 The smoke suite checks gate creation, opening and closing, saved gates after
 restart, vehicles and passengers, cancellation, permissions, cooldowns, and item
 and container metadata. The published JAR is the tested production artifact.
-The smoke plugin and Paper API are supplied separately for testing. The build's
-Surefire phase has no standalone tests; the assertions run on the Paper server.
+Maven packages the smoke plugin separately and Paper supplies its API at runtime.
+The build's Surefire phase has no standalone tests. The assertions run on Paper.
 
 Production JAR SHA-256
 
 ```text
-4e2c0df5748508aeb32a65ccc596d3b5f228b029032001449bb0d228b73ce137
+eec615217e6b38f2ac3212f2bc8a07d169ae8e8d99adac991c9290efadf00b3e
 ```
 
 ## Paper API and configuration review

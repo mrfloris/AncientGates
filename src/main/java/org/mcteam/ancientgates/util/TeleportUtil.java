@@ -284,7 +284,7 @@ public class TeleportUtil {
 		}
 	}
 
-	// Normal vehicle teleport. Paper 26.3 moves the existing vehicle and its passengers.
+	// Paper moves the existing vehicle and its passengers.
 	public static void teleportVehicle(final Vehicle vehicle, final Location location, final Boolean teleportEntities,
 			final InvBoolean teleportInventory) {
 		if (location == null || location.getWorld() == null || !vehicle.isValid())

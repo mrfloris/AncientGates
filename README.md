@@ -5,12 +5,12 @@ Ancient Gates Reloaded
 
 This repository updates [ChanceSD/AncientGates](https://github.com/ChanceSD/AncientGates)
 for **Paper 26.4 and Java 25**. This unofficial community prerelease,
-`2.7.2-paper26.4-alpha`, targets the experimental Paper **26.4 build 53 alpha**.
+`2.7.2-paper26.4-alpha.2`, targets the experimental Paper **26.4 build 53 alpha**.
 It compiles against `26.4.build.53-alpha` and declares `api-version: '26.4'`.
 Verify newer alpha builds on a staging copy before upgrading.
 
-Download **`ancientgates-26.4-alpha.jar`** from the
-[Paper 26.4 prerelease](https://github.com/mrfloris/AncientGates/releases/tag/26.4-alpha).
+Download **`ancientgates-26.4-alpha.2.jar`** from the
+[Paper 26.4 prerelease](https://github.com/mrfloris/AncientGates/releases/tag/26.4-alpha.2).
 Report compatibility issues with the exact Paper build in
 [this repository](https://github.com/mrfloris/AncientGates/issues).
 
