@@ -34,7 +34,7 @@
 		<projectEncoding>UTF-8</projectEncoding>
 		<project.build.sourceEncoding>${projectEncoding}</project.build.sourceEncoding>
 		<project.build.outputEncoding>${projectEncoding}</project.build.outputEncoding>
-		<paper.version>26.4.build.53-alpha</paper.version>
+		<paper.version>26.4.build.61-alpha</paper.version>
 	</properties>
 
 	<build>
